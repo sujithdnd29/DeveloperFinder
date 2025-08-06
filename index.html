@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <title>Developer-Finder</title>
+  </head>
+  <body>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+
+    <div class="stylish-container">
+      <p class="stylish-name">Developer-Finder 👨‍💻</p>
+    </div>
+
+    <div class="image-container">
+      <img src="logo.jpg" alt="Artistic Image" />
+      <div class="image-caption">We Need Developers</div>
+    </div>
+
+    <form class="user-form" id="form">
+      <input type="text" placeholder="Developers are waiting for your query" id="search" />
+    </form>
+
+    <main id="main"></main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js" crossorigin="anonymous"></script>
+    <script>
+      function toggleTheme() {
+        document.body.classList.toggle('light');
+        localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      }
+
+      // Load saved theme on page load
+      window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('theme') === 'light') {
+          document.body.classList.add('light');
+        }
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
